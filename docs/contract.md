@@ -10,6 +10,8 @@ Each lab has one `labs/<slug>/lab.yaml`. [`schema/lab.schema.json`](../schema/la
 |---|---|---|
 | `title` | Yes | The name that a visitor sees. |
 | `summary` | Yes | One sentence that tells a visitor what they will do. |
+| `from` | No, but give it with `to` | What the visitor puts in, as a short phrase, such as `A password`. |
+| `to` | No, but give it with `from` | What it becomes, such as `a session`. The site shows "A password becomes a session". |
 | `date` | Yes | The day that you published the lab, as `YYYY-MM-DD`. |
 | `tags` | Yes | One or more domains, such as `ai-security`. |
 | `runs` | Yes | `browser`, `docker` or `local`. |
@@ -38,6 +40,8 @@ Example:
       "slug": "my-lab",
       "title": "Name of the lab",
       "summary": "One sentence that tells a visitor what they will do.",
+      "from": null,
+      "to": null,
       "date": "2026-01-01",
       "tags": ["example-tag"],
       "runs": "local",

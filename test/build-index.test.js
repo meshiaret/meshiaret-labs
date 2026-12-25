@@ -34,6 +34,8 @@ test('the template is a valid lab', async () => {
     slug: 'my-lab',
     title: 'Name of the lab',
     summary: 'One sentence that tells a visitor what they will do.',
+    from: null,
+    to: null,
     date: '2026-01-01',
     tags: ['example-tag'],
     runs: 'local',
@@ -61,6 +63,13 @@ test('a demo can be a file in the lab folder or an https URL', async () => {
   assert.deepEqual(labs.map((lab) => lab.demo), ['labs/file/demo/index.html', 'https://example.com/']);
 });
 
+test('a lab can say what goes in and what comes out', async () => {
+  await addLab('session', { from: 'A password', to: 'a session' });
+  const { labs } = await buildIndex(labsDir);
+  assert.equal(labs[0].from, 'A password');
+  assert.equal(labs[0].to, 'a session');
+});
+
 for (const [name, changes, message] of [
   ['a missing title', { title: undefined }, /title/],
   ['an unknown field', { tagz: ['sql'] }, /tagz/],
@@ -69,6 +78,8 @@ for (const [name, changes, message] of [
   ['a browser lab with no demo', { runs: 'browser' }, /demo/],
   ['a docker lab with no command', { runs: 'docker', command: undefined }, /command/],
   ['a demo file that does not exist', { demo: 'nothing.html' }, /demo must be/],
+  ['from without to', { from: 'A password' }, /to/],
+  ['to without from', { to: 'a session' }, /from/],
   ['a demo outside the lab folder', { demo: '../../package.json' }, /demo must be/],
 ]) {
   test(`${name} stops the build`, async () => {
