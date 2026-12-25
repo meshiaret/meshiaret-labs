@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema/lab.schema.json
+# Your editor uses the line above to check this file while you type.
+
+title: Name of the lab
+summary: One sentence that tells a visitor what they will do.
+date: 2026-01-01
+tags: [example-tag]
+
+# Where the lab runs: browser, docker or local.
+#   browser          -> also give "demo"
+#   docker or local  -> also give "command"
+runs: local
+command: node main.js
+# demo: demo/index.html
+
+# Optional. The post that tells the story of this lab.
+# musings: https://musings.meshiaret.com/your-post
