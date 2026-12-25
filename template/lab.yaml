@@ -3,6 +3,11 @@
 
 title: Name of the lab
 summary: One sentence that tells a visitor what they will do.
+# Optional. What goes in, and what it becomes. Give both or neither.
+# The site then shows "A password becomes a session".
+# from: A password
+# to: a session
+
 date: 2026-01-01
 tags: [example-tag]
 

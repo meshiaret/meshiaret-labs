@@ -18,6 +18,18 @@
       "minLength": 1,
       "maxLength": 200
     },
+    "from": {
+      "description": "Optional. What the visitor puts in, as a short phrase. Example: A password. Give it together with 'to'.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "to": {
+      "description": "Optional. What it becomes, as a short phrase. Example: a session. The site shows 'A password becomes a session'. Give it together with 'from'.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
     "date": {
       "description": "The day that you published the lab, as YYYY-MM-DD.",
       "type": "string",
@@ -49,6 +61,10 @@
       "type": "string",
       "pattern": "^https://musings\\.meshiaret\\.com/"
     }
+  },
+  "dependencies": {
+    "from": ["to"],
+    "to": ["from"]
   },
   "allOf": [
     {

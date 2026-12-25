@@ -71,11 +71,13 @@ export async function buildIndex(labsDir) {
   return { version: 1, labs };
 }
 
-function toEntry(slug, { title, summary, date, tags, runs, demo, command, musings }) {
+function toEntry(slug, { title, summary, from, to, date, tags, runs, demo, command, musings }) {
   return {
     slug,
     title,
     summary,
+    from: from ?? null,
+    to: to ?? null,
     date,
     tags,
     runs,
