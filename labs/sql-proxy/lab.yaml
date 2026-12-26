@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schema/lab.schema.json
+
+title: SQL proxy
+summary: Test two rules that read each query before the database does. Then find what the rules do not see.
+from: A risky query
+to: a refused query
+
+date: 2026-12-26
+# The first tag sets the theme of the lab page. "security" gives Hall.
+tags: [security, databases]
+
+runs: browser
+demo: demo/index.html
+
+# Add this when the post is online.
+# musings: https://musings.meshiaret.com/your-post

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL proxy</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 12px; font: 16px/1.4 system-ui, sans-serif; color: #111; background: #fff; }
+      form { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+      label { display: block; font-size: 14px; }
+      input, select, textarea, button { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; background: #fff; border: 2px solid #111; border-radius: 10px; }
+      button { font-weight: 600; cursor: pointer; }
+      button[type='submit'] { color: #fff; background: #111; }
+      button:disabled { opacity: 0.5; cursor: wait; }
+      :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+      #result { margin: 12px 0 0; font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+      #why { margin: 0 0 8px; overflow-wrap: anywhere; }
+      textarea { display: block; font-family: ui-monospace, monospace; font-size: 16px; resize: vertical; }
+      h2 { margin: 12px 0 4px; font-size: 14px; }
+      .scroll { overflow-x: auto; }
+      table { border-collapse: collapse; font-size: 14px; }
+      th, td { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <div>
+        <label for="rule">Rule of the proxy</label>
+        <select id="rule">
+          <option value="none">No rule</option>
+          <option value="block">Block words</option>
+          <option value="select">SELECT only</option>
+        </select>
+      </div>
+      <button type="button" id="reset">Reset</button>
+      <div>
+        <label for="sql">Query</label>
+        <textarea id="sql" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT * FROM customers;</textarea>
+      </div>
+      <button type="submit">Send</button>
+    </form>
+
+    <div aria-live="polite">
+      <p id="result">Predict first</p>
+      <p id="why">What will the query become? Then press Send.</p>
+    </div>
+    <div class="scroll"><table id="answer" aria-label="Answer from the database"></table></div>
+
+    <section id="now" hidden>
+      <h2>Customers now</h2>
+      <div class="scroll"><table id="customers" aria-label="Customers now"></table></div>
+    </section>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name of the lab</title>
+    <!-- The site shows this page in a frame that is 320 px high. Keep the result visible without a scroll. -->
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 12px; font: 16px/1.4 system-ui, sans-serif; color: #111; background: #fff; }
+      form { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+      label { display: block; font-size: 14px; }
+      input, select, textarea, button { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; background: #fff; border: 2px solid #111; border-radius: 10px; }
+      button { font-weight: 600; cursor: pointer; }
+      button[type='submit'] { color: #fff; background: #111; }
+      button:disabled { opacity: 0.5; cursor: wait; }
+      :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+      #result { margin: 12px 0 0; font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+      #why { margin: 0 0 8px; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <div>
+        <label for="input">Put something in</label>
+        <input id="input" value="Something" autocomplete="off" spellcheck="false" />
+      </div>
+      <button type="submit">Send</button>
+    </form>
+
+    <div aria-live="polite">
+      <p id="result">Predict first</p>
+      <p id="why">What will it become? Then press Send.</p>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

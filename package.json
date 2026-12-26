@@ -11,6 +11,7 @@
     "test": "node --test"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "ajv": "^8.20.0",
     "yaml": "^2.9.1"
   }

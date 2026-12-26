@@ -15,17 +15,21 @@ When I learn something, I rebuild it as a small lab. You can do each lab yoursel
 
 You need [Node.js](https://nodejs.org) 22 or later.
 
-1. Copy the template. The folder name becomes the slug of the lab, so use lowercase letters, numbers and hyphens.
+1. Copy a template. The folder name becomes the slug of the lab, so use lowercase letters, numbers and hyphens.
 
    ```sh
-   cp -r template labs/my-lab
+   cp -r template-browser labs/my-lab   # the lab runs in the browser
+   cp -r template labs/my-lab           # the lab runs with Docker or on a computer
    ```
+
+   The browser template is a small page that works. Put your experiment in `demo/experiment.js`, and test it in `test/`.
 
 2. Fill in `labs/my-lab/lab.yaml` and `labs/my-lab/README.md`. Add your code to the same folder.
 3. Check the lab. If something is wrong, the command tells you what to correct.
 
    ```sh
    npm ci
+   npm test
    npm run build
    ```
 
