@@ -47,6 +47,13 @@ test('the template is a valid lab', async () => {
   });
 });
 
+test('the browser template is a valid lab', async () => {
+  await cp(path.resolve(import.meta.dirname, '../template-browser'), path.join(labsDir, 'my-lab'), { recursive: true });
+  const { labs } = await buildIndex(labsDir);
+  assert.equal(labs[0].runs, 'browser');
+  assert.equal(labs[0].demo, 'labs/my-lab/demo/index.html');
+});
+
 test('the newest lab is first', async () => {
   await addLab('old', { date: '2026-01-01' });
   await addLab('new', { date: '2026-03-01' });

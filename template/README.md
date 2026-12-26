@@ -20,6 +20,8 @@ After this lab, you can explain ... (Write one result that the reader can test.)
 
 **Predict first:** What do you think will happen, and why? Write your answer before you run it.
 
+## Check your prediction
+
 <details>
 <summary>Show what happens</summary>
 

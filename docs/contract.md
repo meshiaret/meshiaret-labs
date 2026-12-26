@@ -21,6 +21,18 @@ Each lab has one `labs/<slug>/lab.yaml`. [`schema/lab.schema.json`](../schema/la
 
 The `README.md` of each lab must have the headings `## Goal`, `## Steps` and `## Break it or change it`.
 
+The site shows the "Break it or change it" part as plain text, up to the next `##` heading. A `<details>` block does not hide text there. Put the hint and the answer under their own headings, such as `## Check your prediction`.
+
+### Demo messages
+
+The site shows the demo of a browser lab in a frame that is 320 px high. When the visitor gets a result, the demo sends it to the site, and the site shows the input become the result:
+
+```js
+parent.postMessage({ type: 'lab:become', input: 'DROP TABLE users;', result: 'REFUSED' }, '*');
+```
+
+`input` and `result` are text. The site shows 80 characters of each at most.
+
 ## Output: `index.json`
 
 The Action publishes these files:

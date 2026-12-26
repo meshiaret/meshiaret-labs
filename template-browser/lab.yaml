@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schema/lab.schema.json
+# Your editor uses the line above to check this file while you type.
+
+title: Name of the lab
+summary: One sentence that tells a visitor what they will do.
+# What goes in, and what it becomes. The site shows "Something becomes something else".
+from: Something
+to: something else
+
+date: 2026-01-01
+# The first tag sets the theme of the lab page.
+tags: [example-tag]
+
+runs: browser
+demo: demo/index.html
+
+# Optional. The post that tells the story of this lab.
+# musings: https://musings.meshiaret.com/your-post
