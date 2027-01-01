@@ -77,6 +77,16 @@ test('a lab can say what goes in and what comes out', async () => {
   assert.equal(labs[0].to, 'a session');
 });
 
+test('musings accepts the new host and the old host', async () => {
+  await addLab('new-host', { musings: 'https://musings.ngwenya.dev/a-post' });
+  await addLab('old-host', { musings: 'https://musings.meshiaret.com/a-post' });
+  const { labs } = await buildIndex(labsDir);
+  assert.deepEqual(
+    labs.map((lab) => lab.musings).sort(),
+    ['https://musings.meshiaret.com/a-post', 'https://musings.ngwenya.dev/a-post'],
+  );
+});
+
 for (const [name, changes, message] of [
   ['a missing title', { title: undefined }, /title/],
   ['an unknown field', { tagz: ['sql'] }, /tagz/],
@@ -88,6 +98,7 @@ for (const [name, changes, message] of [
   ['from without to', { from: 'A password' }, /to/],
   ['to without from', { to: 'a session' }, /from/],
   ['a demo outside the lab folder', { demo: '../../package.json' }, /demo must be/],
+  ['a musings URL on another host', { musings: 'https://example.com/a-post' }, /musings/],
 ]) {
   test(`${name} stops the build`, async () => {
     await addLab('bad', changes);

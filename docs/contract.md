@@ -17,7 +17,7 @@ Each lab has one `labs/<slug>/lab.yaml`. [`schema/lab.schema.json`](../schema/la
 | `runs` | Yes | `browser`, `docker` or `local`. |
 | `demo` | If `runs` is `browser` | A path to a file in the lab folder, or an `https://` URL. |
 | `command` | If `runs` is `docker` or `local` | The command that starts the lab, run in the lab folder. |
-| `musings` | No | The post on musings.meshiaret.com. |
+| `musings` | No | The post on musings.ngwenya.dev. |
 
 The `README.md` of each lab must have the headings `## Goal`, `## Steps` and `## Break it or change it`.
 
