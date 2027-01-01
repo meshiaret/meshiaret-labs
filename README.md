@@ -3,7 +3,7 @@
 When I learn something, I rebuild it as a small lab. You can do each lab yourself.
 
 - **This repo** holds the labs: the code and the steps.
-- **[musings.meshiaret.com](https://musings.meshiaret.com)** holds the stories: what I learned, and why.
+- **[musings.ngwenya.dev](https://musings.ngwenya.dev)** holds the stories: what I learned, and why.
 
 ## Do a lab
 

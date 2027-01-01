@@ -57,9 +57,9 @@
       "minLength": 1
     },
     "musings": {
-      "description": "The post on musings.meshiaret.com that tells the story of this lab.",
+      "description": "The post on musings.ngwenya.dev that tells the story of this lab.",
       "type": "string",
-      "pattern": "^https://musings\\.meshiaret\\.com/"
+      "pattern": "^https://musings\\.(ngwenya\\.dev|meshiaret\\.com)/"
     }
   },
   "dependencies": {
